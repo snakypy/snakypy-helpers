@@ -169,12 +169,12 @@ def pick_options(
         if lowercase:
             return options[pos].lower()
         return options[pos]
-    except IndexError:
+    except (IndexError, ValueError):
         printer("Option invalid!", foreground=FG().ERROR)
         return False
     except KeyboardInterrupt:
         printer("Canceled by user.", foreground=FG().WARNING)
-        return True
+        return None
 
 
 def pick(
